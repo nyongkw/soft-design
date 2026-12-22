@@ -1,0 +1,258 @@
+# Chapter 8: Software Design Quality
+
+## 🎯 Chapter Objectives (章节目标)
+The objectives of this chapter is to introduce the concepts of software architecture and design.
+本章的目标是介绍软件架构与设计的概念。
+
+After reading this chapter, you will be able to understand various quality attributes in software design.
+阅读本章后，你将能够理解软件设计中的各种质量属性。[cite: 287]
+
+---
+
+## 1. Software Quality (软件质量)
+Software architecture focuses on those aspects of a system that would be difficult to change once the system is built.
+软件架构关注系统中一旦构建完成就难以更改的那些方面。
+
+It refers to both the process and design products required to systematically build software systems that meet their intended functions (functional requirements) and quality (non-functional requirements).
+它既指系统化构建软件系统所需的过程，也指设计产物，以满足预期的功能（功能性需求）和质量（非功能性需求）。
+
+Quality is a performance measure for a service provided or a product produced.
+质量是对所提供服务或所生产产品的性能衡量标准。[cite: 288]
+
+### Quality is Relative to Stakeholders (质量因利益相关者而异)
+Different stakeholders perceive software quality differently:
+不同的利益相关者对软件质量有不同的看法：
+- **Customer (客户):** Cost-effective solution to the design task.
+  针对设计任务的具成本效益的解决方案。
+- **Developer (开发者):** Easy to develop and maintain solution to the design task.
+  易于开发和维护的设计任务解决方案。
+- **User (用户):** Easy to use and helpful solution to the design task.
+  易于使用且有帮助的设计任务解决方案。
+- **Development Manager (开发经理):** Profitable solution to the design task.
+  能够盈利的设计任务解决方案。[cite: 289]
+
+### Evaluating Software Quality (评估软件质量)
+To talk about software quality, we must follow this flow: **Quality Objectives → Measurable Attributes → Evaluation of Design**.
+讨论软件质量时，我们必须遵循以下流程：**质量目标 → 可衡量的属性 → 设计评估**。
+
+We must define the quality objectives of interest, provide a set of design attributes, have some means of representing the design, and have some means of measuring the attributes.
+我们必须定义关注的质量目标、提供一组设计属性、具备表示设计的方法，以及具备衡量这些属性的方法。
+
+- **Example (Ease of Maintenance):** Objective = Maintainability; Measurable Attribute = Complexity (e.g., number of control paths in code); Evaluation = count `if-then`, `while`, etc. tokens.
+  **示例（易于维护）**：目标 = 可维护性；可衡量属性 = 复杂度（例如代码中的控制路径数量）；评估 = 统计 `if-then`、`while` 等语句的数量。[cite: 291, 292]
+
+---
+
+## 2. Software Quality Attributes (软件质量属性)
+Software quality attributes refer to the non-functional requirements of software, which can have a profound effect on the quality of a software system.
+软件质量属性指的是软件的非功能性需求，它会对软件系统的质量产生深远影响。
+
+A quality attribute (QA) is a measurable or testable property of a system used to indicate how well the system satisfies the needs of its stakeholders.
+质量属性（QA）是系统的一种可衡量或可测试的特性，用于表明系统满足利益相关者需求的程度。
+
+Various attributes contribute to design quality, including "-ilities" (maintainability, portability, testability, usability) and "-nesses" (correctness, robustness).
+多种属性共同构成设计质量，包括各种以 “-ility” 结尾的属性（可维护性、可移植性、可测试性、可用性）和以 “-ness” 结尾的属性（正确性、健壮性）。[cite: 293]
+
+Quality attributes focus on two categories:
+质量属性主要关注两大类别：
+- **Runtime properties:** Describe properties of the system at runtime (e.g., availability, performance, usability).
+  **运行时属性**：描述系统在运行时的特性（例如可用性、性能、易用性）。
+- **Development properties:** Describe properties of the development of the system (e.g., modifiability, testability).
+  **开发期属性**：描述系统开发过程中的特性（例如可修改性、可测试性）。[cite: 294]
+
+---
+
+## 3. Five Key Quality Attributes (五大核心质量属性)
+
+### 1) Reliability (可靠性)
+The designer must be able to predict how the system will behave.
+设计师必须能够预测系统的行为。
+- **Completeness:** Does it do everything it is supposed to do? (e.g., handle all possible inputs)
+  **完整性**：它是否完成了所有应该做的事情？（例如处理所有可能的输入）
+- **Consistency:** Does it always behave as expected? (e.g., repeatability)
+  **一致性**：它是否总是按预期运行？（例如可重复性）
+- **Robustness:** Does it behave well under abnormal conditions? (e.g., resource failure)
+  **健壮性**：它在异常条件下是否表现良好？（例如资源故障）[cite: 296]
+
+### 2) Maintainability (可维护性)
+The extent to which software is capable of being changed after deployment.
+软件在部署后能够被修改的程度。
+
+Software may need to be modified to fix remaining errors, address performance issues that appear after deployment, or accommodate changes in software requirements.
+软件可能需要修改，以修复残留的错误、解决部署后才显现的性能问题，或适应软件需求的变化。[cite: 297]
+
+### 3) Efficiency (效率)
+Refers to whether the software makes good use of resources such as memory, processor time, and network bandwidth.
+指软件是否有效利用了内存、处理器时间和网络带宽等资源。
+
+This is less important than reliability in most cases.
+在大多数情况下，效率的重要性低于可靠性。[cite: 298]
+
+### 4) Usability (易用性 / 可用性)
+Concerned with how easy it is for the user to accomplish a desired task.
+关注用户完成所需任务的容易程度。
+
+It comprises learning system features, using a system efficiently, minimizing the impact of errors, adapting the system to user needs, and increasing confidence and satisfaction.
+它包括学习系统功能、高效使用系统、最小化错误影响、使系统适应用户需求以及增强用户信心和满意度。[cite: 299]
+
+### 5) Reusability (可重用性)
+The extent to which software is capable of being reused, or how easy it is to adapt software components for other purposes.
+软件能够被重用的程度，即把软件组件调整用于其他目的的难易程度。[cite: 300]
+
+---
+
+## 4. Other Quality Attributes & Tactics (其他质量属性与策略)
+
+### A. Availability (可用性)
+Refers to the ability of the system to be available for use, especially after a fault occurs (a failure is the deviation of the system from its specification).
+指系统可供使用的能力，尤其是在发生故障之后（故障/失效是指系统偏离其规范）。
+
+It builds upon reliability by adding the notion of recovery (e.g., fault-tolerant systems) to minimize service outage time.
+它在可靠性的基础上增加了恢复的概念（例如容错系统），以最小化服务中断时间。
+
+- **Availability Tactics (可用性策略):**
+  - **Fault detection:** Detecting signs of life from components (e.g., Ping/echo, self-test).
+    **故障检测**：检测各组件的存活迹象（例如 Ping/echo、自检）。
+  - **Fault recovery:** Retrying an operation or maintaining redundant data/computations (e.g., Exception handling).
+    **故障恢复**：重试操作或维护冗余数据/计算（例如异常处理）。
+  - **Fault prevention:** Removing elements from service or limiting the scope of faults (e.g., Removal from service).
+    **故障预防**：将故障元素从服务中移除，或使用机制限制故障范围（例如停止服务移除）。[cite: 302, 303]
+
+### B. Interoperability (互操作性)
+The degree to which two or more systems can usefully exchange meaningful information and present it understandably.
+两个或多个系统能够有效交换有意义的信息并以可理解的方式呈现的程度。
+
+- **Interoperability Tactics (互操作性策略):**
+  - **Locate interfaces:** Discover interoperable systems at runtime (e.g., Discover service).
+    **定位接口**：在运行时发现可互操作的系统（例如服务发现）。
+  - **Manage interfaces:** Use **Orchestrate** (control mechanism to coordinate and manage) and **Tailor interface** (add capabilities like translation/buffering, or remove/hide functions from untrusted users).
+    **管理接口**：使用**编排（Orchestrate）**（通过控制机制进行协调管理）和**裁剪接口（Tailor interface）**（添加翻译/缓冲等功能，或向不可信用户隐藏特定功能）。[cite: 304, 305]
+
+### C. Modifiability (可修改性)
+The extent to which software is capable of being modified during and after initial development; deals with change and its cost in time or money.
+软件在初始开发期间和之后能够被修改的程度；关注变更及其时间和金钱成本。
+
+- **Modifiability Tactics (可修改性策略):**
+  - **Reduce size of a module:** Split a module into several smaller modules to reduce the average cost of future changes.
+    **减小模块规模**：将模块拆分为多个较小的模块，以降低未来变更的平均成本。
+  - **Increase cohesion:** Move responsibilities that do not serve the same purpose into different modules.
+    **提高内聚性**：将不服务于同一目的的职责移至不同的模块中。
+  - **Reduce coupling:** Encapsulate, use an intermediary to break dependencies, refactoring, etc.
+    **降低耦合性**：封装、使用中介打破依赖、重构等。
+  - **Defer binding:** Delay binding decisions to build, load, initialization, or runtime (e.g., runtime registration, plug-ins, polymorphism).
+    **延迟绑定**：将绑定决策推迟到构建、加载、初始化或运行时（例如运行时注册、插件、多态）。[cite: 306, 307, 308]
+
+### D. Performance (性能)
+The ability to meet timing requirements, measured in terms of **throughput** and **response times** (important in real-time systems).
+满足时间要求的能力，以**吞吐量（throughput）**和**响应时间（response times）**来衡量（在实时系统中尤为重要）。
+
+- **Response Time Components (响应时间构成):**
+  - **Processing time:** Time spent when the system is working to respond (consumes resources).
+    **处理时间**：系统正在处理响应所花费的时间（消耗资源）。
+  - **Blocked time:** Time spent unable to respond because a resource is unavailable or waiting on another computation.
+    **阻塞时间**：因资源不可用或等待其他计算结果而无法响应的时间。
+- **How to Improve Performance (提升性能的方法):**
+  - **Reducing demand:** Has the side effect of reducing fidelity or refusing some requests.
+    **减少需求**：副作用是可能降低保真度或拒绝部分请求。
+  - **Managing resources:** Scheduling, replication, or increasing available resources.
+    **管理资源**：通过调度、复制或增加可用资源来实现。[cite: 309, 310]
+
+### E. Security (安全性)
+A measure of the system's ability to protect data and information from unauthorized access while still providing access to authorized people or systems.
+衡量系统保护数据和信息免受未经授权访问，同时仍为授权人员或系统提供访问的能力。
+
+- **3 Characteristics (CIA Triad 三大特征):**
+  - **Confidentiality (机密性):** Data or services are protected from unauthorized access.
+    数据或服务受保护，防止未经授权的访问。
+  - **Integrity (完整性):** Data or services are not subject to unauthorized manipulation.
+    数据或服务不受未经授权的篡改。
+  - **Availability (可用性):** The system will be available for legitimate use.
+    系统可供合法使用。
+- **Potential Threats (潜在威胁):**
+  - **System penetration (系统入侵):** Unauthorized person gains access and executes unauthorized transactions.
+    未经授权的人员获取访问权限并执行未授权操作。
+  - **Authorization violation (越权/授权违规):** An authorized person misuses or abuses the system.
+    已授权人员误用或滥用系统。
+  - **Confidentiality disclosure (机密泄露):** Secret information is disclosed to an unauthorized person.
+    机密信息被泄露给未经授权的人员。
+  - **Denial of service (拒绝服务, DoS):** Legitimate access to the system is deliberately disturbed.
+    故意干扰对应用系统的合法访问。
+  - **Repudiation (抵赖):** A person who performs a transaction or communication falsely denies it occurred.
+    执行某项交易或通信的人虚假否认其发生过。[cite: 311, 312]
+
+### F. Testability (可测试性)
+The extent to which software is capable of being tested; it is important to develop a software test plan early in the life cycle.
+软件能够被测试的程度；在软件生命周期早期制定测试计划非常重要。
+
+- **Requirements phase:** Develop functional (**black box**) test cases from the use case model.
+  **需求阶段**：根据用例模型开发功能（**黑盒**）测试用例。
+- **Architectural design:** Develop **integration** test cases to test interfaces between communicating components.
+  **架构设计阶段**：开发**集成**测试用例，测试相互通信的组件之间的接口。
+- **Detailed design and coding:** Develop **white box** test cases to test internal algorithms of each component.
+  **详细设计与编码阶段**：开发**白盒**测试用例，测试每个组件的内部算法。[cite: 313]
+
+### G. Additional Quality Attributes (其他补充质量属性)
+| Attribute (属性) | Description (英文描述) | 中文解释 |
+| :--- | :--- | :--- |
+| **Scalability** | Extent to which the system is capable of growing after initial deployment. | **可扩展性**：系统在初始部署后能够扩展/增长的程度。 |
+| **Portability** | Ease with which software built for one platform can be changed to run on another. | **可移植性**：将为一个平台构建的软件修改以在另一平台上运行的难易程度。 |
+| **Traceability** | Extent to which products of each phase can be traced back to previous phases. | **可追溯性**：每个阶段的产物能够追溯到先前阶段的程度。 |
+| **Flexibility** | Ability to configure the system to handle different circumstances. | **灵活性**：配置系统以应对不同情况的能力。 |
+| **Manageability** | How well the design permits estimation of effort involved in implementation. | **可管理性**：设计允许准确估算实现所需工作量的程度。 |
+| **Buildability** | How easily the design translates into an implementation. | **可构建性**：设计转化为实际实现的难易程度。 |[cite: 314, 315]
+
+---
+
+## 5. Measurable Attributes of Software (软件的可衡量属性)
+
+### 1) Simplicity (简洁性)
+> "A solution should be as simple as possible, but no simpler." — A. Einstein
+> “解决方案应该尽可能简单，但不能过于简单。” —— 爱因斯坦
+
+The design meets its objectives and has no extra embellishments; in software, it relates to maintainability, reusability, and testability.
+设计满足其目标且没有多余的修饰；在软件中，它与可维护性、可重用性和可测试性密切相关。
+
+It can be measured by looking at its converse, **complexity**:
+它可以通过衡量其反面——**复杂度**来评估：
+- **Control flow complexity:** Number of paths through the program.
+  **控制流复杂度**：穿过程序的路径数量。
+- **Information flow complexity:** Number of data items shared.
+  **信息流复杂度**：共享的数据项数量。
+- **Name space complexity:** Number of different identifiers and operators.
+  **命名空间复杂度**：不同标识符和运算符的数量。[cite: 316, 317]
+
+### 2) Modularity (模块化)
+Different concerns within the design have been separated.
+设计中的不同关注点已被分离。
+
+Modular structure relies on clean separation of responsibilities, well-defined interfaces between components, and **low coupling and high cohesion**.
+模块化结构依赖于清晰的职责分离、组件之间明确定义的接口，以及**低耦合与高内聚**。
+
+Benefits: Modules are easier to reuse, replace, and understand.
+优点：模块更易于重用、替换和理解。[cite: 318]
+
+### 3) Coupling and Cohesion (耦合与内聚)
+Modularity can be measured by looking at coupling and cohesion:
+模块化可以通过观察耦合度和内聚度来衡量：
+- **Coupling (耦合):** A measure of connectivity (how much different modules have to communicate) — aim for **Low Coupling**.
+  衡量模块之间连接程度的指标（不同模块之间需要通信的程度）—— 目标是**低耦合**。
+- **Cohesion (内聚):** A measure of functional relatedness / "singleness of purpose" (how well components of a module go together) — aim for **High Cohesion**.
+  衡量功能相关性的指标 / “目的单一性”（模块内各组件结合的紧密程度）—— 目标是**高内聚**。[cite: 319, 320]
+
+### 4) Information Hiding (信息隐藏)
+Keep details of implementation local and conceal detailed design decisions (such as choice of data structures and choice of algorithms).
+将实现细节保留在局部，并隐藏详细的设计决策（例如数据结构的选择和算法的选择）。
+
+- **Protect against data corruptions:** Through controlled access procedures.
+  **防止数据损坏**：通过受控的访问过程。
+- **Simplify interconnections:** Reduce dependency and provide consistency.
+  **简化互连**：减少依赖性并提供一致性。[cite: 321]
+
+---
+
+## 📝 Summary (总结)
+Software systems must meet competing objectives, and different stakeholders may have different views of quality.
+软件系统必须满足相互竞争的目标，不同的利益相关者对质量可能有不同的看法。
+
+Key objectives include reliability, maintainability, usability, reusability, and efficiency, and we can measure certain attributes (such as simplicity, modularity, coupling, and cohesion) to ensure a high-quality design process.
+核心目标包括可靠性、可维护性、易用性、可重用性和效率，我们可以衡量某些属性（如简洁性、模块化、耦合度和内聚度），以确保设计过程的高质量。[cite: 322]
