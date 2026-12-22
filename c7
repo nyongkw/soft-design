@@ -1,0 +1,193 @@
+# Chapter 7: User Interface Design
+
+## 🎯 Chapter Objectives (章节目标)
+The objectives of this chapter is to introduce the concepts of software architecture and design.
+本章的目标是介绍软件架构与设计的概念。
+
+After reading this chapter, you will be able to understand:
+阅读本章后，你将能够理解：
+- User interface design principles
+  用户界面设计原则
+- User interface design issues (user interaction)
+  用户界面设计问题（用户交互）
+- Information presentation
+  信息展示
+- User guidance
+  用户引导
+- Interface evaluation
+  界面评估[cite: 254]
+
+---
+
+## 1. User Interface Overview (用户界面概述)
+System users often judge a system by its interface rather than its functionality.
+系统用户往往通过界面而不是功能来评判一个系统。
+
+A poorly designed interface can cause a user to make catastrophic errors.
+设计糟糕的界面可能会导致用户犯下灾难性的错误。
+
+Poor user interface design is the reason why so many software systems are never used.
+糟糕的用户界面设计是许多软件系统从未被使用的原因。
+
+User interface design is an essential part of the software design process.
+用户界面设计是软件设计过程中不可或缺的一部分。
+
+User interface design should ensure that interaction between the human and the machine provides for effective operation and control of the machine.
+用户界面设计应确保人与机器之间的交互能够实现有效的操作和控制。
+
+For software to achieve its full potential, the user interface should be designed to match the skills, experience, and expectations of its anticipated users.
+为了使软件发挥全部潜力，用户界面的设计应符合预期用户的技能、经验和期望。[cite: 255]
+
+---
+
+## 2. Human Factors in User Interface Design (用户界面设计中的人为因素)
+- **Limited short-term memory:** People can instantaneously remember about 7 items of information; if you present more than this, they are more liable to make mistakes.
+  **有限的短期记忆**：人们瞬间大约只能记住 7 条信息；如果展示超过这个数量，他们就更容易出错。
+- **People make mistakes:** When people make mistakes and systems go wrong, inappropriate alarms and messages can increase stress and hence the likelihood of more mistakes.
+  **人会犯错**：当人们犯错且系统出错时，不恰当的警报和消息会增加压力，从而增加犯更多错误的可能性。
+- **People are different:** People have a wide range of physical capabilities; designers should not just design for their own capabilities.
+  **人与人不同**：人们拥有广泛的身体能力差异；设计师不应仅仅针对自己的能力进行设计。
+- **People have different interaction preferences:** Some like pictures, some like text.
+  **人们有不同的交互偏好**：有些人喜欢图片，有些人喜欢文字。[cite: 256]
+
+---
+
+## 3. User Interface Design Process (用户界面设计流程)
+UI design is an iterative process involving close liaisons between users and designers.
+UI 设计是一个迭代过程，涉及用户和设计师之间的密切沟通。
+
+The 3 core activities in this process are:
+该过程的 3 个核心活动是：
+- **User analysis:** Understand what the users will do with the system.
+  **用户分析**：了解用户将如何使用该系统。
+- **System prototyping:** Develop a series of prototypes for experiment.
+  **系统原型制作**：开发一系列用于实验的原型。
+- **Interface evaluation:** Experiment with these prototypes with users.
+  **界面评估**：与用户一起对这些原型进行实验。[cite: 257]
+
+---
+
+## 4. User Interface Design Principles (用户界面设计原则)
+UI design must take account of the needs, experience, and capabilities of the system users.
+UI 设计必须考虑系统用户的需求、经验和能力。
+
+- **Learnability:** The software should be easy to learn so that the user can rapidly start working with the software.
+  **可学习性**：软件应该易于学习，以便用户能够快速开始使用。
+- **User familiarity:** The interface should use terms and concepts drawn from the experiences of the people who will use the software (e.g., letters, documents, folders rather than directories, file identifiers).
+  **用户熟悉度**：界面应使用源自用户经验的术语和概念（例如使用信件、文档、文件夹，而不是目录、文件标识符）。
+- **Consistency:** The interface should be consistent so that comparable operations are activated in the same way (commands, menus, punctuation).
+  **一致性**：界面应保持一致，以便类似的操作以相同的方式触发（如命令、菜单、标点符号等）。
+- **Minimal surprise:** The behaviour of software should not surprise users; if a command operates in a known way, the user should be able to predict comparable commands.
+  **最小惊奇原则**：软件的行为不应让用户感到意外；如果一个命令以已知的方式运行，用户应该能够预测类似命令的操作。
+- **Recoverability:** The interface should provide mechanisms allowing users to recover from errors (e.g., undo facility, confirmation of destructive actions, 'soft' deletes).
+  **可恢复性**：界面应提供允许用户从错误中恢复的机制（例如撤销功能、破坏性操作确认、“软”删除等）。
+- **User guidance:** The interface should give meaningful feedback when errors occur and provide context-related help (e.g., help systems, on-line manuals).
+  **用户引导**：界面应在发生错误时提供有意义的反馈，并提供与上下文相关的帮助（例如帮助系统、在线手册等）。
+- **User diversity:** The interface should provide appropriate interaction mechanisms for diverse types of users and different capabilities (blind, poor eyesight, deaf, colour-blind, etc.).
+  **用户多样性**：界面应为不同类型的用户及不同能力的人群（如盲人、视力不佳者、聋人、色盲等）提供适当的交互机制。[cite: 259, 260, 261, 262, 263]
+
+---
+
+## 5. User Interface Design Issues & Interaction Styles (设计问题与交互风格)
+User interface design should solve two key issues: how should the user interact with the software, and how should information from the software be presented to the user?
+用户界面设计应解决两个关键问题：用户应如何与软件交互，以及软件中的信息应如何呈现给用户？[cite: 264]
+
+### Primary User Interaction Styles (主要用户交互风格)
+- **Question-answer:** The interaction is essentially restricted to a single question-answer exchange between the user and the software.
+  **问答式**：交互本质上仅限于用户与软件之间的单次问答交换。
+- **Direct manipulation:** Users interact directly with objects on the screen using a pointing device (e.g., mouse, trackball, or touch screen).
+  **直接操作**：用户使用指点设备（如鼠标、轨迹球或触摸屏）直接与屏幕上的对象交互。
+- **Menu selection:** The user selects a command from a menu list of commands.
+  **菜单选择**：用户从命令菜单列表中选择一个命令。
+- **Form fill-in:** The user fills in the fields of a form (sometimes including menus and action buttons).
+  **表单填写**：用户填写表单中的字段（有时包含菜单和操作按钮）。
+- **Command language:** The user issues a command and provides related parameters to direct the software what to do.
+  **命令语言**：用户发出命令并提供相关参数以指示软件执行操作。
+- **Natural language:** The user issues a command in natural language, which is parsed and translated into software commands.
+  **自然语言**：用户以自然语言发出命令，经解析后转换为软件命令。[cite: 265, 266, 267, 268]
+
+---
+
+## 6. Information Presentation (信息展示)
+Information presentation is concerned with presenting system information to users directly (e.g., text) or transformed into graphical form.
+信息展示关注如何将系统信息直接呈现给用户（如文本）或转换为图形形式。[cite: 269]
+
+A good design keeps the information presentation separate from the information itself, for which the MVC (Model-View-Controller) approach is an effective way.
+好的设计会将信息展示与信息本身分离开来，MVC（模型-视图-控制器）方法是实现这一点的有效方式。[cite: 270]
+
+### Analog vs. Digital Presentation (模拟展示 vs. 数字展示)
+- **Digital presentation:** Compact (takes up little screen space) and precise values can be communicated.
+  **数字展示**：紧凑（占用屏幕空间少），且能传达精确的数值。
+- **Analog presentation:** Easier to get an 'at a glance' impression, possible to show relative values, and easier to see exceptional data values.
+  **模拟展示**：更容易获得“一目了然”的印象，能够显示相对值，且更容易看出异常数据值。[cite: 271]
+
+### Data Visualisation (数据可视化)
+Concerned with techniques for displaying large amounts of information to reveal relationships between entities and trends in the data (e.g., weather information, chemical plant pressures, molecule models).
+关注展示大量信息的技术，以揭示实体之间的关系和数据趋势（例如天气信息、化工厂压力、分子模型等）。[cite: 272]
+
+### Colour Use Guidelines (颜色使用指南)
+- Don't use too many colours (limit the number of colours used).
+  不要使用太多颜色（限制使用的颜色数量）。
+- Use colour coding consistently to support the user's task, and allow users to control colour coding.
+  一致地使用颜色编码以支持用户任务，并允许用户控制颜色编码。
+- Design for monochrome then add colour.
+  先为单色环境设计，然后再添加颜色。
+- Avoid colour pairings which clash (e.g., try to avoid blue and red combinations).
+  避免冲突的颜色搭配（例如尽量避免蓝色和红色的组合）。
+- Use colour change to show the change of software status.
+  使用颜色变化来显示软件状态的改变。
+- Be aware that colour displays are usually lower resolution.
+  注意彩色显示器的分辨率通常较低。
+- Don't depend on colour alone to convey important information to users with different capabilities (use saturation and brightness for colour blindness).
+  不要仅依赖颜色向不同能力的用户传达重要信息（针对色盲用户应利用饱和度和亮度的变化）。[cite: 274]
+
+---
+
+## 7. User Guidance (用户引导)
+User guidance covers all system facilities to support users including on-line help, error messages, and manuals.
+用户引导涵盖所有支持用户的系统设施，包括在线帮助、错误消息和手册等。[cite: 275]
+
+- **Help System Use:** Multiple entry points should be provided; it should indicate where the user is positioned; navigation and traversal facilities must be provided.
+  **帮助系统的使用**：应提供多个入口点；应指示用户当前所处的位置；必须提供导航和遍历功能。[cite: 276]
+- **Error Messages:** Should be polite, concise, consistent, and constructive; speak the user's language; give constructive advice for recovering; indicate negative consequences; give an audible or visual cue; don't make the user feel guilty!
+  **错误消息**：应礼貌、简洁、一致且具有建设性；使用用户的语言；给出恢复错误的建设性建议；指出负面后果；提供听觉或视觉提示；不要让用户感到内疚！[cite: 277, 278]
+- **Help Information:** Should not simply be an on-line manual, because screens/windows don't map well onto paper pages and people don't read screens as well as text.
+  **帮助信息**：不应仅仅是一份在线手册，因为屏幕/窗口无法很好地映射到纸质页面，且人们在屏幕上阅读的效果不如纸质文本。[cite: 279]
+- **User Documentation Types:**
+  **用户文档类型**：
+  - Functional description (功能描述): Brief description of what the system can do.
+  - Introductory manual (入门手册): Presents an informal introduction to the system.
+  - System reference manual (系统参考手册): Describes all system facilities in detail.
+  - System installation manual (系统安装手册): Describes how to install the system.
+  - System administrator's manual (系统管理员手册): Describes how to manage the system when it is in use.[cite: 281]
+
+---
+
+## 8. User Interface Evaluation (用户界面评估)
+Some evaluation of a UI design should be carried out to assess its suitability, though full-scale evaluation is very expensive and impractical for most systems.
+应对 UI 设计进行一定的评估以评定其适用性，尽管全面评估对大多数系统来说非常昂贵且不切实际。[cite: 282]
+
+### Usability Attributes (可用性属性)
+| Attribute (属性) | Description (描述) |
+| :--- | :--- |
+| **Learnability** (可学习性) | How long does it take a new user to become productive with the system? (新用户需要多长时间才能熟练使用系统并产生效率？) |
+| **Speed of operation** (操作速度) | How well does the system response match the user's work practice? (系统响应与用户工作习惯的匹配程度如何？) |
+| **Robustness** (健壮性) | How tolerant is the system of user error? (系统对用户错误的容忍度如何？) |
+| **Recoverability** (可恢复性) | How good is the system at recovering from user errors? (系统从用户错误中恢复的能力如何？) |
+| **Adaptability** (适应性) | How closely is the system tied to a single model of work? (系统与单一工作模式的绑定程度有多紧密？) |[cite: 283]
+
+### Simple Evaluation Techniques (简单的评估技术)
+- Instrumentation of code to collect information about facility use and user errors.
+  在代码中插桩（埋点），以收集有关功能使用和用户错误的信息。
+- Questionnaires for user feedback.
+  通过问卷收集用户反馈。
+- Video recording of system use and subsequent tape evaluation.
+  对系统使用情况进行录像，并随后进行评估。
+- The provision of a gripe button for on-line user feedback.
+  提供一个“吐槽/反馈”按钮，用于在线收集用户反馈。[cite: 284]
+
+---
+
+## 📝 Summary (总结)
+This chapter described user interface design, including its design principles, design issues (user interaction), information presentation, user guidance, and interface evaluation.
+本章介绍了用户界面设计，包括其设计原则、设计问题（用户交互）、信息展示、用户引导以及界面评估。[cite: 285]
