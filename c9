@@ -1,0 +1,150 @@
+# Chapter 9: Software Design Notations (Core Diagrams)
+
+## 📌 Quick Overview (核心分类速览)
+UML diagrams are divided into **Structural Diagrams (Static View)** and **Behavioral Diagrams (Dynamic View)**.
+UML 图主要分为**结构图（静态视图）**和**行为图（动态视图）**。[cite: 333, 335, 336]
+
+| Diagram (图表) | Category (类别) | Core Focus (核心关注点) |
+| :--- | :--- | :--- |
+| **Class Diagram** (类图) | Structural (Static) | Classes, attributes, operations, and their static relationships.<br>类、属性、操作及其静态关系。 |
+| **Activity Diagram** (活动图) | Behavioral (Dynamic) | Flow of control, branching, and concurrency between activities.<br>活动之间的控制流、分支与并发。 |
+| **Component Diagram** (组件图) | Structural (Static) | Physical software artifacts (files, libraries, executables) and their dependencies.<br>物理软件产物（文件、库、可执行文件）及其依赖关系。 |
+| **Deployment Diagram** (部署图) | Structural (Static) | Physical hardware nodes, deployed artifacts, and network connections.<br>物理硬件节点、部署的产物及网络连接。 |[cite: 335, 336, 338, 363, 488, 498]
+
+---
+
+## 1. Class Diagram (类图)
+
+### Basic Concepts (基本概念)
+A class diagram is a static model that shows the relationships among classes that remain constant in the system over time.
+类图是一种静态模型，展示了系统中随时间保持不变的类间关系。
+
+It displays *what* interacts, but not *what happens* when they interact.
+它展示了“哪些类在交互”，但不展示“它们交互时具体发生了什么”。
+
+A class is a general template used to create specific instances (objects), where attributes store information and operations represent behaviors (later converted to methods).
+类是用于创建具体实例（对象）的通用模板，其中属性用于存储信息，操作代表行为（后续阶段会转换为方法）。[cite: 361, 362, 363]
+
+### Class Structure & Visibility (类的结构与可见性)
+A class is represented by a rectangle split horizontally into three compartments:
+类用一个水平分为三栏的矩形框表示：
+1. **Name Compartment (required):** Starts with an uppercase letter, boldface, and is usually a noun.
+   **类名栏（必填）**：首字母大写、加粗，通常为名词。
+2. **Attribute Compartment (optional):** Starts with a lowercase letter, includes a data type, visibility, and optional default or allowed values `{...}` (class scope is underlined).
+   **属性栏（可选）**：首字母小写，包含数据类型、可见性及可选的默认值或允许值 `{...}`（类作用域用下划线表示）。
+3. **Operation Compartment (optional):** Contains the operation signature (visibility, name, zero or more parameters, and return type).
+   **操作栏（可选）**：包含操作签名（可见性、名称、零个或多个参数以及返回类型）。[cite: 364, 365, 366, 367]
+
+Visibility symbols control access to attributes and operations:
+可见性符号用于控制对属性和操作的访问权限：
+- `+` **Public (公有):** Not hidden from any other object.
+  对任何其他对象都不隐藏。
+- `#` **Protected (受保护):** Hidden from all other classes except its immediate subclasses.
+  仅对其直接子类可见，对其他所有类隐藏。
+- `-` **Private (私有):** Hidden from all other classes.
+  对所有其他类隐藏。[cite: 368]
+
+### Relationships Between Classes (类之间的关系)
+| Relationship (关系) | Notation (符号) | Key Meaning & Rules (核心含义与规则) |
+| :--- | :--- | :--- |
+| **Association (关联)** | Solid line (实线) | A **"has-a"** connection between classes, bi-directional by default (add an arrow for unidirectional).<br>类之间的“拥有”连接，默认为双向（添加箭头可变为单向）。 |
+| **Aggregation (聚合)** | Solid line + hollow diamond (实线 + 空心菱形) | A **"part-whole" / "part-of"** relationship with the diamond at the whole side; parts can exist independently (e.g., Company – Employee).<br>“部分-整体”关系，空心菱形位于整体端；部分可独立存在（例如：公司与员工）。 |
+| **Composition (组合)** | Solid line + solid diamond (实线 + 实心菱形) | A stronger aggregation where the part belongs to only one whole and **lives and dies with the whole** (e.g., Building – Room).<br>更强的聚合关系，部分仅属于一个整体，且与整体**同生共死**（例如：建筑与房间）。 |
+| **Generalization / Inheritance (泛化 / 继承)** | Solid line + hollow triangle (实线 + 空心三角箭头) | An **"is-a"** relationship pointing from subclass to superclass; subclasses inherit attributes/operations and add specialized differences.<br>“是一个”关系，箭头从子类指向父类；子类继承属性与操作并扩展差异。 |
+| **Realization (实现)** | Dashed line + hollow triangle (虚线 + 空心三角箭头) | A client class implements the behavior specified by an **interface** (`<<interface>>` rectangle or lollipop circle); interfaces have no state/attributes and cannot be instantiated.<br>客户端类实现**接口**（`<<interface>>` 矩形或棒棒糖圆圈）规定的行为；接口没有状态/属性，也无法被实例化。 |
+| **Dependency (依赖)** | Dashed arrow (虚线箭头) | A weaker **"uses-temporarily"** relationship where one class is used as a method parameter or local variable in another.<br>较弱的“临时使用”关系，指一个类作为另一个类的方法参数或局部变量被使用。 |[cite: 373, 374, 385, 388, 389, 391, 393, 396, 397, 399, 400, 403, 407]
+
+### Extra Association Details (关联的补充细节)
+- **Three Adornments:** Associations can include a **Name** (nature of relationship), **Role** (role played at each end), and **Multiplicity** (`1` = exactly one, `*` = zero or more, `0..1` = optional, `1..*` = one or more, `2..4` = range).
+  **三种修饰符**：关联可包含**名称**（关系性质）、**角色**（两端扮演的角色）和**多重性**（`1` 仅一个、`*` 零或多个、`0..1` 可选、`1..*` 一或多个、`2..4` 范围）。
+- **Association Class:** Created (connected via a dashed line) when an attribute concerns two associated classes and cannot be placed in either one (e.g., `Registration` holding `grade` between `Student` and `CourseSection`).
+  **关联类**：当某个属性涉及两个关联类且无法放入其中任何一个时使用（用虚线连接，例如连接 `Student` 和 `CourseSection` 的 `Registration` 持有 `grade` 属性）。
+- **Reflexive Association:** Connects a class to itself (e.g., a `Department` containing `subdepartment`s).
+  **自反关联**：将类与自身连接（例如一个 `Department` 包含多个子部门 `subdepartment`）。
+- **Design Tip:** Avoid unnecessary generalizations where objects should be modeled as instances rather than subclasses.
+  **设计提示**：避免不必要的泛化，不应将本应作为实例的对象建模为子类。[cite: 375, 378, 379, 394, 405, 406]
+
+---
+
+## 2. Activity Diagram (活动图)
+
+### Basic Concepts (基本概念)
+An activity diagram describes the flow of control in a system, which can be sequential, concurrent, or branched.
+活动图描述系统中的控制流，流程可以是顺序的、并发的或分支的。
+
+In some ways it acts like a flowchart with states, allowing you to follow system activities in the order they take place.
+它在某些方面类似于带状态的流程图，能让你按发生顺序追踪系统中的活动。[cite: 338, 339]
+
+### Core Notations & Elements (核心符号与元素)
+- **Action State vs. Activity State (动作状态 vs. 活动状态):**
+  - **Action State:** Performs an atomic action (calling an operation, sending a signal, creating/destroying objects); it **cannot be decomposed or interrupted** and runs quickly.
+    **动作状态**：执行原子动作（调用操作、发送信号、创建/销毁对象）；**不可分解、不可中断**且执行迅速。
+  - **Activity State:** Represents more complex behavior; it **can be interrupted** by an event and **can be decomposed** into other activity diagrams.
+    **活动状态**：表示更复杂的行为；**可被事件中断**，且**可分解**为其他活动图。
+- **Control Flow / Transition (控制流 / 转换):** Transition arrows show the order of execution; once a predecessor finishes, the successor starts immediately (guard conditions `[guard]` are allowed).
+  转换箭头指示执行顺序；前序活动一结束，后继活动便立即开始（允许添加监护条件 `[guard]`）。
+- **Object Flow (对象流):** Shows the participation of an object in a flow of control using dependency relationships.
+  借助依赖关系展示对象在控制流中的参与情况。
+- **Decision State — Diamond (决策状态 — 菱形):**
+  - **Branch (分支):** Has 1 incoming transition and multiple conditional outgoing transitions; guards must be mutually exclusive and cover all possibilities (can use `[else]`).
+    1 个入口、多个带条件的出口；监护条件必须互斥且覆盖所有可能情况（可使用 `[else]`）。
+  - **Merge (合并):** Has multiple incoming transitions and 1 outgoing transition, marking the end of conditional behavior.
+    多个入口、1 个出口，标志着分支条件行为的结束。
+- **Synchronization Bar for Concurrency (并发同步条):**
+  - **Fork (分叉):** 1 incoming transition splits into multiple concurrent outgoing threads.
+    1 个入口拆分为多个并发执行的出口线程。
+  - **Join (汇合):** Multiple incoming transitions combine into 1 outgoing transition; execution waits until **all** incoming threads finish.
+    多个入口汇合为 1 个出口；必须等待**所有**独立线程的入口都完成后才能继续。
+  - **Rendezvous (汇合再分叉):** Multiple incoming and multiple outgoing transitions; once all incoming occur, all outgoing may occur.
+    多入口、多出口；所有入口全部到达后，所有出口才可触发。
+- **Swimlanes / Partitions (泳道 / 分区):** Indicate which real-world entity or group performs each activity; each activity belongs to **one and only one** swimlane.
+  指明由哪个现实实体或角色执行对应活动；每个活动只能属于**唯一一个**泳道。[cite: 343, 344, 345, 346, 348, 349, 350, 352, 353, 354, 356]
+
+---
+
+## 3. Component Diagram (组件图)
+
+### Basic Concepts (基本概念)
+A component diagram provides a **static implementation view** of a system, showing software components and their dependencies.
+组件图提供了系统的**静态实现视图**，展示了软件组件及其相互依赖关系。
+
+Components represent the physical packaging of a module of code (e.g., source files, binary code, executables, libraries, packages).
+组件代表代码模块的物理封装（例如源文件、二进制代码、可执行文件、库、包等）。
+
+It does not describe the functionality of the system itself, but rather the physical artifacts used to build those functionalities and how changes to one component may affect others.
+它不描述系统本身的功能，而是描述用于构建这些功能的物理产物，以及修改某个组件如何影响其他组件。[cite: 486, 487, 488]
+
+### Core Notations (核心符号)
+- **Component & Stereotypes (组件与构造型):** Drawn as a component box and may be labelled with standard stereotypes such as `<<component>>`, `<<entity>>`, `<<subsystem>>`, `<<executable>>`, `<<page>>`, or `<<table>>`.
+  绘制为组件矩形框，可标注标准构造型，例如 `<<component>>`、`<<entity>>`、`<<subsystem>>`、`<<executable>>`、`<<page>>` 或 `<<table>>`。
+- **Provided Interface (提供接口):** Characterizes services that the component offers to its environment, modeled as a **ball (lollipop)** attached by a solid line.
+  描述组件向其环境提供的服务，用实线连接的**圆球（棒棒糖）**表示。
+- **Required Interface (需求接口):** Characterizes services that the component expects from its environment, modeled as a **socket** attached by a solid line.
+  描述组件期望从环境获取的服务，用实线连接的**半圆插座**表示。
+- **Ball-and-Socket Notation (球与插座组合):** Combined when two components provide and require the same interface to mediate their interaction (alternatively shown with an `<<interface>>` rectangle and dependency arrows).
+  当两个组件分别提供和需要同一接口时，将球与插座结合表示（也可以用 `<<interface>>` 矩形加依赖箭头替代）。
+- **Usage Dependency (使用依赖):** Shown as a dashed arrow with `<<use>>` pointing from the dependent component (client) to the supplier component it requires.
+  用带有 `<<use>>` 关键字的虚线箭头表示，从依赖组件（客户端）指向其所需的供应者组件。[cite: 489, 490, 491, 492, 493, 494, 495]
+
+---
+
+## 4. Deployment Diagram (部署图)
+
+### Basic Concepts (基本概念)
+A deployment diagram shows the **physical relationship between hardware and software** in a system.
+部署图展示了系统中**硬件与软件之间的物理关系**。
+
+It illustrates the physical nodes where software components and artifacts reside at runtime, making it useful for modeling networks (standalone, web-based, distributed, or mainframe systems).
+它说明了软件组件和产物在运行时驻留在哪些物理节点上，非常适用于对网络架构（单机、Web、分布式或大型机系统）进行建模。[cite: 498, 499]
+
+### Core Notations (核心符号)
+- **Nodes (节点 — 3D Cube 立方体):** Represents a physical computational resource (e.g., server, client workstation, mobile device) and may include stereotypes like `<<Device>>` or `<<Node>>`.
+  代表物理计算资源（如服务器、客户端工作站、移动设备），可带有 `<<Device>>` 或 `<<Node>>` 等构造型。
+  - **Processor (处理器):** A node that can execute a software component.
+    能够执行软件组件的节点。
+  - **Device (设备):** A node that interfaces with the real world.
+    与现实世界进行交互的节点。
+- **Artifacts (产物):** Represents a concrete physical piece of information deployed on a node (e.g., source files, `.exe` executables, database tables, `.xml` files), optionally labelled with stereotypes like `<<Artefact>>` or `<<Database>>`.
+  代表部署在节点上的具体物理信息产物（如源文件、`.exe` 可执行文件、数据库表、`.xml` 文件），可选标注 `<<Artefact>>` 或 `<<Database>>` 等构造型。
+- **Communication Paths (通信路径):** Solid lines (associations) connecting nodes to allow message exchange, often labelled with protocol or network stereotypes (e.g., `TCP/IP`, `LAN`, `Internet`, `serial`, `parallel`).
+  连接节点以允许消息交换的实线（关联），通常标注协议或网络类型的构造型（如 `TCP/IP`、`LAN`、`Internet`、`serial`、`parallel`）。[cite: 498, 499, 500, 501, 502, 503, 504, 505]
