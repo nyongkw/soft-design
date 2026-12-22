@@ -1,0 +1,288 @@
+# Chapter 5: Software Architecture Patterns
+
+## 🎯 Chapter Objectives (章节目标)
+The objectives of this chapter is to introduce the concepts of software architecture and design.
+本章的目标是介绍软件架构与设计的概念。
+
+After reading this chapter, you will be able to:
+阅读本章后，你将能够：
+- Explain Software Architecture Structures
+  解释软件架构结构
+- Explain Architecture Views
+  解释架构视图
+- Differentiate Architectural Styles/Patterns
+  区分不同的架构风格/模式[cite: 62]
+
+---
+
+## 1. Software Architecture Structures (软件架构结构)
+Software systems are composed of many structures.
+软件系统由许多结构组成。
+
+A structure is simply a set of elements held together by a relation.
+结构简单来说就是通过某种关系联系在一起的一组元素。
+
+Software architecture is the set of structures needed to reason about the system, which comprise of software elements, the externally visible properties of those elements, and the relationships (interaction) among them.
+软件架构是推演系统所需的一组结构，它包括软件元素、这些元素的外部可见属性以及它们之间的关系（交互）。
+
+- **Interaction:** Pipes, Client Server, Peer-to-Peer, etc.
+  **交互方式**：管道、客户端-服务器、点对点（P2P）等。
+- **System-wide Properties:** Data rates, latencies, behavioral change propagation.
+  **系统级属性**：数据速率、延迟、行为变更传播。[cite: 63]
+
+### Three Categories of Software Structures (软件结构的三大类别)
+- **Module structures** (模块结构)
+- **Component-and-connector structures (Dynamic structures)** (组件与连接器结构 / 动态结构)
+- **Allocation structures** (分配结构)[cite: 64]
+
+#### A. Module-Based Structures (基于模块的结构)
+Module structures are static in that they are concerned with how the system's functionality is separated and given to implementation teams.
+模块结构是静态的，关注系统的功能如何划分并分配给实现团队。[cite: 65]
+
+- **Decomposition:** The units are modules related by the "is a submodule of" relation.
+  **分解**：单元是模块，通过“是……的子模块”关系联系在一起。
+- **Uses:** The units are modules, procedures, or resources on the interfaces of modules related by the "uses" relation.
+  **使用**：单元是模块、过程或模块接口上的资源，通过“使用”关系联系在一起。
+- **Layered:** When the uses relations are controlled in a particular way, a system of layers emerges in which each layer is a coherent set of related functionality.
+  **分层**：当“使用”关系以特定方式受控时，就会形成分层系统，每一层都是一组内聚的相关功能。
+- **Class or Generalization:** The module units are classes and the relation is "inherits-from" or "is-an-instance-of".
+  **类或泛化**：模块单元是类，关系是“继承自”或“是……的实例”。[cite: 66]
+
+#### B. Component-and-Connector (C&C) Structures (组件与连接器结构)
+Structures are dynamic, emphasizing how elements interact in real time to perform the system's functions.
+这些结构是动态的，强调元素在运行时如何交互以执行系统功能。[cite: 67]
+
+- **Concurrency:** The units are components and the connectors are “logical threads”. It allows determination of opportunities for parallelism and locations of resource contention.
+  **并发**：单元是组件，连接器是“逻辑线程”。它用于确定并行机会和资源争用的位置。
+- **Shared data or repository:** Comprises components and connectors that create, store, and access persistent data.
+  **共享数据或存储库**：包含创建、存储和访问持久化数据的组件和连接器。
+- **Client-Server:** Components are the clients and servers, and the connectors are the protocols and messages they share.
+  **客户端-服务器**：组件是客户端和服务器，连接器是它们共享的协议和消息。
+- **Process or Communicating Processes:** Deals with the dynamic aspects of a running system and the relation is "attachment". It shows how processes are connected by communication, synchronization, and/or exclusion operations.
+  **进程或通信进程**：处理运行系统的动态方面，关系是“附着”。它展示进程如何通过通信、同步和/或互斥操作连接。[cite: 68]
+
+#### C. Allocation Structures (分配结构)
+Describes the mapping from software structures to the system's organizational, developmental, installation, and execution environments.
+描述软件结构到系统的组织、开发、安装和执行环境的映射。[cite: 69]
+
+- **Deployment:** Shows how software is assigned to hardware-processing and communication elements (relations: "allocated to" and "migrate to").
+  **部署**：展示软件如何分配给硬件处理和通信元素（关系：“分配到”和“迁移到”）。
+- **Implementation:** Shows how software elements (modules) are mapped to the file structure(s) in development, integration, or configuration control environments.
+  **实现**：展示软件元素（模块）如何映射到开发、集成或配置控制环境中的文件结构。
+- **Work Assignment:** Assigns responsibility for implementing and integrating the modules to the appropriate development teams.
+  **工作分配**：将实现和集成模块的责任分配给相应的开发团队。[cite: 70]
+
+---
+
+## 2. Architectural Views: Kruchten's "4+1" View Model (架构视图：4+1 视图模型)
+Modern systems are frequently too complex to grasp all at once; a view is a representation of a coherent set of architectural elements as written by and read by system stakeholders.
+现代系统通常过于复杂而无法一次掌握；视图是系统利益相关者编写和阅读的一组连贯架构元素的表示。[cite: 73]
+
+Kruchten's 4+1 approach recommends four views plus one set of key use cases (scenarios):
+Kruchten 的 4+1 方法推荐四个视图加一组关键用例（场景）：[cite: 74]
+
+- **Logical View (逻辑视图 - Design/Conceptual View):**
+  Shows the key abstractions in the system as objects or object classes (static modeling view).
+  将系统中的关键抽象展示为对象或对象类（静态建模视图）。
+  Primarily supports functional requirements (what the system should provide in terms of services to its users).
+  主要支持功能性需求（系统应向用户提供什么服务）。[cite: 76]
+- **Process View (进程视图 - Process Decomposition):**
+  Shows how, at run-time, the system is composed of interacting processes (concurrent process or task view).
+  展示系统在运行时如何由交互的进程组成（并发进程或任务视图）。
+  Takes into account non-functional requirements such as performance, availability, concurrency, distribution, and fault-tolerance.
+  考虑非功能性需求，如性能、可用性、并发性、分布性和容错性。[cite: 78]
+- **Development View (开发视图 - Implementation View):**
+  Shows how the software is decomposed for development (subsystem and component design view).
+  展示软件如何为开发进行分解（子系统和组件设计视图）。
+  Focuses on the actual software module organization in the development environment (layered style).
+  关注开发环境中实际的软件模块组织（分层风格）。[cite: 80, 81]
+- **Physical View (物理视图 - Deployment View):**
+  Shows the system hardware and how software components are distributed across processors in the system.
+  展示系统硬件以及软件组件如何分布在系统中的处理器上。
+  Primarily addresses non-functional requirements like availability, reliability, performance (throughput), and scalability.
+  主要解决非功能性需求，如可用性、可靠性、性能（吞吐量）和可扩展性。[cite: 82]
+- **Scenarios / Use Case View (+1) (场景/用例视图):**
+  The unifying view that serves as a driver to discover architectural elements during design and to validate/illustrate the architecture after completion.
+  统一视图，在设计期间作为发现架构元素的驱动力，在完成后用于验证和说明架构。[cite: 84]
+
+### 4+1 View Model UML Diagrams (4+1 视图与 UML 图对应关系)
+| Views (视图) | UML Notations (UML 表示法) |
+| :--- | :--- |
+| **Logical View** (逻辑视图) | Class diagram, Object diagram, Sequence diagram, Communication diagram, State diagram |
+| **Process View** (进程视图) | Activity diagram |
+| **Development / Implementation View** (开发/实现视图) | Component diagram, Package diagram |
+| **Physical View** (物理视图) | Deployment diagram |
+| **Use Case View / Scenario** (用例/场景视图) | Use case diagram |[cite: 88]
+
+---
+
+## 3. Architectural Styles & Patterns (架构风格与模式)
+An architectural style is "a specialization of element and relation types, together with a set of constraints on how they can be used."
+架构风格是“元素和关系类型的特化，连同关于如何使用它们的一组约束”。[cite: 89]
+
+An architectural pattern describes a solution for implementing a style at the level of subsystems or modules and their relationships.
+架构模式描述了在子系统或模块及其关系层面实现某种风格的解决方案。
+
+The main difference is that a pattern can be seen as a solution to a problem, while a style is more general and does not require a problem to solve for its appearance.
+主要区别在于，模式可以被视为针对某个问题的解决方案，而风格更通用，其出现不一定需要解决特定问题。[cite: 92]
+
+### Classification of Architectural Patterns (架构模式分类)
+- **Hierarchical** (层次型): Structured as a hierarchy reflecting different levels of abstraction and responsibility.
+  **层次型**：组件结构化为层次结构，反映不同的抽象级别和职责。
+- **Data-centered** (以数据为中心型): Serves as a centralized repository for data while allowing clients to access and work on data.
+  **以数据为中心型**：充当集中式数据存储库，允许客户端访问和处理数据。
+- **Data flow** (数据流型): Oriented around the transport and transformation of a stream of data.
+  **数据流型**：围绕数据流的传输和转换。
+- **Distributed** (分布式): Involves interaction between several independent processing units connected via a network.
+  **分布式**：涉及通过网络连接的多个独立处理单元之间的交互。
+- **Interactive** (交互式): Serves users or user-centric systems.
+  **交互式**：服务于用户或以用户为中心的系统。[cite: 95]
+
+---
+
+## 4. Hierarchical Systems (层次系统)
+
+### A. Main Program & Subroutine (主程序与子程序)
+Used in the structured (or functional) design strategy.
+用于结构化（或函数式）设计策略。
+
+Main component (or program) contains the main data for the program, which is shared among components residing at lower levels of the hierarchy.
+主组件（或主程序）包含程序的主要数据，这些数据在位于层次结构较低级别的组件之间共享。
+
+- **Quality Properties:** Modifiability (easier to understand and manage) and Reusability (independent components can be reused).
+  **质量属性**：可修改性（易于理解和管理）和可重用性（独立组件可重用）。[cite: 97]
+
+### B. Layered Architecture (分层架构)
+Focuses on grouping related functionality within an application into distinct layers stacked vertically on top of each other.
+专注于将应用程序中的相关功能分组到垂直堆叠的不同层中。
+
+Each layer provides services to the layer(s) 'above' and makes use of services from the layer(s) 'below'.
+每一层向“上层”提供服务，并使用“下层”的服务。[cite: 99]
+
+- **Open (Relaxed) Layered Architecture:** A layer can use services from any lower layer. More compact code, but breaks encapsulation and increases dependencies.
+  **开放（宽松）分层架构**：一层可以使用任何下层的服务。代码更紧凑，但破坏了封装并增加了依赖性。[cite: 101, 102]
+- **Closed (Strict) Layered Architecture:** Each layer only uses services of the layer immediately below. Minimizes dependencies and reduces impact of changes.
+  **封闭（严格）分层架构**：每一层只能使用其紧邻下层的服务。最小化依赖性并减少变更的影响。[cite: 101, 103]
+
+#### Common Layer Configurations (常见分层配置)
+- **2-Layers:** Application (client) + Database (server).
+  **2层**：应用层（客户端）+ 数据库层（服务器）。
+- **3-Layers:** Presentation Layer (UI) + Business Logic Layer + Data Access Layer.
+  **3层**：表示层（UI）+ 业务逻辑层 + 数据访问层。
+- **4-Layers:** Presentation + Application + Domain Entities + Database.
+  **4层**：表示层 + 应用层 + 领域实体层 + 数据库层。[cite: 104, 105]
+
+#### Pros & Cons of Layered Architecture (优缺点)
+- **Advantages:** Abstraction, Encapsulation, Clearly defined functional layers, Reusable lower layers, High cohesion, Loose coupling.
+  **优点**：抽象性、封装性、功能层定义清晰、底层可重用、高内聚、松耦合。[cite: 108, 109, 110]
+- **Disadvantages:** Performance overhead (data passing through many layers), hard to debug across layers, difficult to get the right number of layers.
+  **缺点**：性能开销（数据需经过多层）、跨层调试困难、难以确定合适的层数。[cite: 111]
+
+---
+
+## 5. Data-Centered Systems (以数据为中心的系统)
+
+### Blackboard Pattern (黑板模式)
+A data store (e.g., file or database) resides at the center and is accessed frequently by other components (clients/agents) that update, add, delete, or modify data.
+一个数据存储（如文件或数据库）位于中心，由其他组件（客户端/代理）频繁访问以更新、添加、删除或修改数据。[cite: 117]
+
+Three main components:
+三个主要组件：
+- **Blackboard:** A structured global memory containing objects from the solution space.
+  **黑板**：包含解空间对象的结构化全局内存。
+- **Knowledge sources:** Specialized modules with their own representation.
+  **知识源**：具有各自表示形式的专用模块。
+- **Control component:** Selects, configures, and executes modules.
+  **控制组件**：选择、配置和执行模块。[cite: 118]
+
+- **Advantages:** Efficient way to share large amounts of data; centralized management (backup, security); scalability and reusability of agents.
+  **优点**：高效共享大量数据；集中管理（备份、安全）；代理的可扩展性和可重用性。[cite: 119]
+- **Disadvantages:** Sub-systems must agree on a repository data model; data evolution is difficult/expensive; hard to distribute efficiently.
+  **缺点**：子系统必须就存储库数据模型达成一致；数据演化困难且昂贵；难以高效分布式部署。[cite: 120]
+
+---
+
+## 6. Data Flow Systems (数据流系统)
+
+### Pipe and Filter / Batch Sequential (管道与过滤器 / 批处理顺序)
+Has a set of components, called **filters**, connected by **pipes** that transmit data from one component to the next.
+包含一组称为**过滤器**的组件，它们通过将数据显示地从一个组件传输到下一个组件的**管道**连接。
+
+Filters process and transform data independently; pipes transfer data between components.
+过滤器独立地处理和转换数据；管道在组件之间传输数据。[cite: 124]
+
+If the data flow degenerates into a single line of transforms, it is termed **batch sequential**.
+如果数据流退化为单线转换，则称为**批处理顺序**。[cite: 125]
+
+- **Advantages:** Filters can be modified, replaced, or rearranged easily; highly reusable; supports concurrency.
+  **优点**：过滤器易于修改、替换或重新排列；高度可重用；支持并发。[cite: 127]
+- **Disadvantages:** Hard to coordinate activities; effort wasted on data format conversion; error handling is difficult; concurrency gains may be illusory.
+  **缺点**：难以协调活动；在数据格式转换上浪费精力；错误处理困难；并发收益可能不切实际。[cite: 128]
+
+---
+
+## 7. Distributed Systems (分布式系统)
+
+### A. Client-Server (2-Tier Architecture, 客户端-服务器)
+A server subsystem provides services to client subsystems, which interact with the user via RPC, CORBA, Java RMI, or HTTP.
+服务器子系统向客户端子系统提供服务，客户端通过 RPC、CORBA、Java RMI 或 HTTP 与用户交互。[cite: 131]
+
+- **Thin-client model:** All application processing and data management are carried out on the server; client only runs presentation software. Heavy load on server and network.
+  **瘦客户端模型**：所有应用处理和数据管理都在服务器上执行；客户端仅运行表示层软件。服务器和网络负载重。[cite: 134]
+- **Fat-client model (Thick-client):** Server is only responsible for data management; client implements application logic and UI. Complex to manage/update.
+  **胖客户端模型（厚客户端）**：服务器仅负责数据管理；客户端实现应用逻辑和 UI。管理和更新更复杂。[cite: 135]
+
+### B. N-Tier Architecture (N 层架构 / 3-Tier)
+Usually has at least three separate logical parts, each located on a **separate physical server**.
+通常至少有三个独立的逻辑部分，每个部分位于**独立的物理服务器**上。[cite: 141]
+
+- *Key Difference:* **Layer** = conceptual separation (can be on the same machine); **Tier** = physical separation (different machines).
+  *核心区别*：**Layer（层）** = 概念上的分离（可在同一台机器上）；**Tier（物理层）** = 物理上的分离（在不同机器上）。[cite: 144]
+- **Advantages:** Maintainability, Scalability, Flexibility, Availability.
+  **优点**：可维护性、可扩展性、灵活性、可用性。[cite: 147, 148]
+- **Disadvantages:** Bloat (larger programs due to inter-tier communication), occasional inflexibility.
+  **缺点**：膨胀（由于层间通信导致程序变大）、有时不够灵活。[cite: 149]
+
+### C. Broker Pattern (代理模式)
+Clients access server functionality via a **broker** component, which locates appropriate servers, forwards requests, and relays responses, decreasing coupling.
+客户端通过**代理（Broker）**组件访问服务器功能，代理负责定位合适的服务器、转发请求并传回响应，从而降低耦合度。[cite: 151]
+
+### D. Peer-to-Peer (P2P, 点对点)
+A decentralized and distributed network where individual nodes ("peers") act as both suppliers and consumers of resources, with no main server.
+一种去中心化的分布式网络，其中单个节点（“对等方”）同时充当资源的提供者和消费者，没有主服务器。[cite: 154]
+
+- **Advantages:** More reliable (no central dependency), lower cost.
+  **优点**：更可靠（无中心依赖）、成本较低。
+- **Disadvantages:** Difficult to administer, poor security, hard to back up and recover data.
+  **缺点**：难以管理、安全性差、数据备份和恢复困难。[cite: 155]
+
+### E. Service-Oriented Architecture (SOA, 面向服务架构)
+An evolution of distributed computing based on the request/reply paradigm using Web Services.
+一种基于请求/响应范式、使用 Web 服务的分布式计算演进架构。[cite: 156, 158]
+
+- **Advantages:** Organizational flexibility, Interoperability, Reusability & Maintainability.
+  **优点**：组织灵活性、互操作性、可重用性和可维护性。[cite: 161]
+- **Disadvantages:** Not suitable for GUI functionalities or stand-alone/short-lived apps; increased complexity; service-level security issues.
+  **缺点**：不适用于 GUI 功能或独立/短期应用；复杂度增加；服务级别的安全问题。[cite: 162]
+
+---
+
+## 8. Interactive Systems: Model-View-Controller (MVC) (交互式系统：MVC)
+The primary objective is to separate user interaction from data abstraction and business data processing.
+主要目标是将用户交互与数据抽象和业务数据处理分离开来。[cite: 164]
+
+- **Model (模型):** Manages the data, logic, and constraints of an application (independent of UI). Notifies View of state changes.
+  **模型（Model）**：管理应用程序的数据、逻辑和约束（独立于 UI）。状态改变时通知视图。
+- **View (视图):** Represents the output representation of the system (graphical/charts/tables). Queries Model and sends user events to Controller.
+  **视图（View）**：表示系统的输出表现形式（图形/图表/表格）。查询模型并将用户事件发送给控制器。
+- **Controller (控制器):** Accepts user input and converts it into commands for the Model or View.
+  **控制器（Controller）**：接受用户输入并将其转换为发送给模型或视图的命令。[cite: 167, 168, 169]
+
+- **Quality Properties:** Modifiability, Usability, Reusability.
+  **质量属性**：可修改性、可用性、可重用性。[cite: 170]
+
+---
+
+## 📝 Summary (总结)
+This chapter covered the types of architecture structures, described the 4+1 view model, and discussed different categories of architectural patterns such as Layered, Pipe and Filter, and MVC.
+本章介绍了架构结构的类型，描述了 4+1 视图模型，并讨论了不同类别的架构模式，例如分层架构、管道与过滤器架构以及 MVC 架构。[cite: 172]
