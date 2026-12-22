@@ -1,0 +1,121 @@
+# Chapter 6: Software Design Patterns (Selected Patterns)
+
+## 🎯 Chapter Overview (章节概览)
+In software engineering, a design pattern is a general repeatable solution to a commonly occurring problem in software design.
+在软件工程中，设计模式是针对软件设计中常见问题的通用可重复解决方案。
+
+A design pattern is a description or template for how to solve a problem that can be used in many different situations, rather than a finished design that can be transformed directly into code.
+设计模式是如何在许多不同情况下解决问题的描述或模板，而不是可以直接转换为代码的成品设计。[cite: 175]
+
+The three types of GoF design patterns are:
+GoF 设计模式的三种类型为：
+- **Creational (创建型):** Concern the process of object creation.
+  **创建型**：关注对象的创建过程。
+- **Structural (结构型):** Deal with the composition of classes or objects towards higher-level constructs.
+  **结构型**：处理类或对象向更高层次结构的组合。
+- **Behavioral (行为型):** Characterize the ways in which classes or objects interact and distribute responsibility.
+  **行为型**：描述类或对象交互以及分配职责的方式。[cite: 183]
+
+---
+
+## 1. Creational Pattern (创建型模式)
+
+### Singleton (单例模式)
+The singleton pattern is one of the simplest design patterns.
+单例模式是最简单的设计模式之一。
+
+It involves only one class which is responsible to instantiate itself, to make sure it creates not more than one instance.
+它只涉及一个类，该类负责实例化自身，以确保创建的实例不超过一个。
+
+At the same time, it provides a global point of access to that instance, so the same instance can be used from everywhere and it is impossible to invoke the constructor directly each time.
+同时，它提供对该实例的全局访问点，这样就可以在任何地方使用同一个实例，且无法每次都直接调用构造函数。
+
+- **Design Purpose:** Ensure that there is exactly one instance of a class, and be able to obtain the instance from anywhere in the application.
+  **设计目的**：确保一个类只有一个实例，并且可以从应用程序的任何地方获取该实例。
+- **Examples:** Logger classes (provides a global logging access point), window manager, file system, or print spooler.
+  **示例**：日志记录器（Logger）类（提供全局日志访问点）、窗口管理器、文件系统或打印假脱机程序。[cite: 187, 189]
+
+---
+
+## 2. Structural Patterns (结构型模式)
+
+### Adapter (适配器模式)
+Convert the interface of a class into another interface clients expect.
+将一个类的接口转换成客户期望的另一个接口。
+
+Adapter lets classes work together that couldn't otherwise because of incompatible interfaces.
+适配器模式使原本由于接口不兼容而不能一起工作的类可以一起工作。
+
+- **Key Actions:** Wrap an existing class with a new interface; impedance match an old component to a new system; allow an application to use external functionality in a retargetable manner.
+  **核心作用**：用新接口包装现有类；将旧组件阻抗匹配到新系统；允许应用程序以可重定向的方式使用外部功能。
+- **Structure Participants:** `Client`, `Target` (`+request():void`), `Adapter` (calls `adaptee.specificRequest`), and `Adaptee` (`+specificRequest():void`).
+  **结构参与者**：`Client`（客户端）、`Target`（目标接口）、`Adapter`（适配器，调用适配者的特定请求）和 `Adaptee`（适配者）。[cite: 205, 206]
+
+### Façade (外观模式)
+Provides a unified interface to a set of objects in a subsystem.
+为子系统中的一组对象提供一个统一的接口。
+
+The Façade pattern hides the complexities of the system and provides an interface to the client using which the client can access the system.
+外观模式隐藏了系统的复杂性，并为客户端提供了一个可以用来访问系统的接口。
+
+A façade defines a higher-level interface that makes the subsystem easier to use.
+外观定义了一个更高层次的接口，使子系统更易于使用。
+
+- **Example:** `Library_Facade` acts as a facade interface between the `User` (client) and complex subsystem classes (`Book_Library`, `Book_Manager`, `Book_Payments`, `Book_Reservations`).
+  **示例**：`Library_Facade` 在 `User`（客户端）和复杂的子系统类（`Book_Library`、`Book_Manager`、`Book_Payments`、`Book_Reservations`）之间充当外观接口。[cite: 215, 217]
+
+---
+
+## 3. Behavioral Patterns (行为型模式)
+
+### Strategy (策略模式)
+Define a family of algorithms, encapsulate each one, and make them interchangeable.
+定义一系列算法，将每个算法封装起来，并使它们可以相互替换。
+
+Strategy lets the algorithm vary independently from the clients that use it.
+策略模式使算法可以独立于使用它的客户端而变化。
+
+Capture the abstraction in an interface, and bury implementation details in derived classes.
+将抽象捕获在接口中，并将实现细节隐藏在派生类中。
+
+It allows the algorithm to vary frequently and is a very good alternative solution to sub-classing.
+它允许算法频繁变化，是子类化的一个很好的替代方案。
+
+- **Examples:**
+  - Choosing a sort algorithm at run-time (`SortStrategy` with `BubbleSort`, `QuickSort`, `InsertionSort`).
+    在运行时选择排序算法（`SortStrategy` 接口及 `BubbleSort`、`QuickSort`、`InsertionSort`）。
+  - Choosing a payment method (`IPaymentStrategy` with `DebitCardStrategy`, `CashStrategy`, `CheckStrategy`).
+    选择支付方式（`IPaymentStrategy` 接口及 `DebitCardStrategy`、`CashStrategy`、`CheckStrategy`）。[cite: 230, 232, 233]
+
+### Observer (观察者模式)
+Separates the display of object state from the object itself.
+将对象状态的显示与对象本身分离。
+
+When the object state changes, all displays are automatically notified and updated to reflect the change.
+当对象状态发生改变时，所有依赖它的显示都会自动收到通知并更新以反映该变化。
+
+It is used when multiple displays of state are needed.
+当需要对状态进行多种显示时使用该模式。
+
+- **Structure Participants:**
+  - `Observable` / `Subject`: maintains observers and provides `attach`/`registerObserver`, `detach`/`removeObserver`, and `notify`/`notifyObservers`.
+    **被观察者/主题**：维护观察者列表，并提供注册、注销和通知方法。
+  - `Observer`: defines an `update()` method that is called when the subject's state changes (e.g., `Subscriber1`, `Subscriber2` observing a `Publisher`).
+    **观察者**：定义 `update()` 方法，在主题状态变化时被调用（例如 `Subscriber1`、`Subscriber2` 观察 `Publisher`）。[cite: 237, 238, 239]
+
+### Mediator (中介者模式)
+Coordinates interactions between its associates.
+协调其关联对象之间的交互。[cite: 228]
+
+### Template Method (模板方法模式)
+Defines an algorithm with some steps supplied by a derived class.
+定义一个算法，其中某些步骤由派生类（子类）提供。[cite: 229]
+
+---
+
+## 📝 Summary (总结)
+Design patterns can speed up the development process by providing tested, proven development paradigms.
+设计模式通过提供经过测试和验证的开发范式，可以加快开发过程。
+
+Reusing design patterns helps to prevent subtle issues that can cause major problems and improves code readability for coders and architects familiar with the patterns.
+重用设计模式有助于防止可能导致重大问题的细微问题，并提高熟悉这些模式的编码人员和架构师的代码可读性。[cite: 252]
